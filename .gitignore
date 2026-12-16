@@ -11,5 +11,5 @@ build/
 .pnp.*
 
 # vitest browser failure artifacts
-.vitest-attachments/
+.vitest/
 __screenshots__/

@@ -69,9 +69,11 @@ export function layers(
         tmp.height = first.height;
         const tctx = tmp.getContext("2d");
         if (!tctx) return "";
-        for (const cell of cells) {
+        for (const [i, cell] of cells.entries()) {
           const cv = cell.querySelector("canvas");
           if (!cv) continue;
+          // Renders the layer now: a WebGL buffer is readable only in the task that drew it.
+          instances[i].capture();
           tctx.globalAlpha = Number(cell.style.opacity || "1");
           const blend = cell.style.mixBlendMode;
           tctx.globalCompositeOperation =
