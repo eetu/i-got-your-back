@@ -9,7 +9,7 @@ name: Release
 # via a granular token, then switch to OIDC.
 on:
   push:
-    tags: ['v*']
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -42,7 +42,6 @@ jobs:
           # unvalidated code, and npm publishes are effectively irreversible.
           ./node_modules/.bin/playwright install --with-deps chromium
           yarn lint
-          yarn format
           yarn build
           yarn typecheck
           yarn test

@@ -1,11 +1,11 @@
-import { createShaderProgram, setPaletteUniforms, type ShaderProgram } from '../../renderers/webgl';
-import { hexToRgb } from '../../runtime/color';
-import { defineWebGL } from '../../runtime/define';
-import type { BackgroundFactory } from '../../types';
+import { createShaderProgram, type ShaderProgram, setPaletteUniforms } from "../../renderers/webgl";
+import { hexToRgb } from "../../runtime/color";
+import { defineWebGL } from "../../runtime/define";
+import type { BackgroundFactory } from "../../types";
 
 export type MetaballsOptions = {
-	/** Blob size multiplier. Default `1`. */
-	size?: number;
+  /** Blob size multiplier. Default `1`. */
+  size?: number;
 };
 
 const FRAG = `#version 300 es
@@ -49,25 +49,25 @@ void main() {
 
 /** Gooey merging blobs (a classic metaball isosurface). The pointer adds a blob. */
 export const metaballs: BackgroundFactory<MetaballsOptions> = defineWebGL<MetaballsOptions>({
-	defaults: { size: 1 },
-	setup(env) {
-		const st = env.state as { prog?: ShaderProgram };
-		if (!st.prog) st.prog = createShaderProgram(env.gl, FRAG);
-	},
-	frame(env) {
-		const { gl, surface, palette, options, pointer, time } = env;
-		const prog = (env.state as { prog?: ShaderProgram }).prog;
-		if (!prog) return;
-		prog.use();
-		gl.uniform2f(prog.loc('uResolution'), surface.width, surface.height);
-		gl.uniform1f(prog.loc('uTime'), time);
-		gl.uniform2f(prog.loc('uPointer'), pointer.nx, 1 - pointer.ny);
-		gl.uniform1f(prog.loc('uPointerActive'), options.interactive && pointer.active ? 1 : 0);
-		gl.uniform1f(prog.loc('uScale'), options.size ?? 1);
-		setPaletteUniforms(gl, prog, palette);
-		const bg = hexToRgb(palette.bg);
-		gl.clearColor(bg[0], bg[1], bg[2], 1);
-		gl.clear(gl.COLOR_BUFFER_BIT);
-		prog.draw();
-	}
+  defaults: { size: 1 },
+  setup(env) {
+    const st = env.state as { prog?: ShaderProgram };
+    if (!st.prog) st.prog = createShaderProgram(env.gl, FRAG);
+  },
+  frame(env) {
+    const { gl, surface, palette, options, pointer, time } = env;
+    const prog = (env.state as { prog?: ShaderProgram }).prog;
+    if (!prog) return;
+    prog.use();
+    gl.uniform2f(prog.loc("uResolution"), surface.width, surface.height);
+    gl.uniform1f(prog.loc("uTime"), time);
+    gl.uniform2f(prog.loc("uPointer"), pointer.nx, 1 - pointer.ny);
+    gl.uniform1f(prog.loc("uPointerActive"), options.interactive && pointer.active ? 1 : 0);
+    gl.uniform1f(prog.loc("uScale"), options.size ?? 1);
+    setPaletteUniforms(gl, prog, palette);
+    const bg = hexToRgb(palette.bg);
+    gl.clearColor(bg[0], bg[1], bg[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    prog.draw();
+  },
 });

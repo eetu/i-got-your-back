@@ -1,11 +1,11 @@
-import { createShaderProgram, setPaletteUniforms, type ShaderProgram } from '../../renderers/webgl';
-import { hexToRgb } from '../../runtime/color';
-import { defineWebGL } from '../../runtime/define';
-import type { BackgroundFactory } from '../../types';
+import { createShaderProgram, type ShaderProgram, setPaletteUniforms } from "../../renderers/webgl";
+import { hexToRgb } from "../../runtime/color";
+import { defineWebGL } from "../../runtime/define";
+import type { BackgroundFactory } from "../../types";
 
 export type VoronoiOptions = {
-	/** Roughly the number of cells across. Default `5`. */
-	scale?: number;
+  /** Roughly the number of cells across. Default `5`. */
+  scale?: number;
 };
 
 const FRAG = `#version 300 es
@@ -73,25 +73,25 @@ void main() {
 
 /** Shifting Voronoi cells with clean seams. The pointer drags the cell field. */
 export const voronoi: BackgroundFactory<VoronoiOptions> = defineWebGL<VoronoiOptions>({
-	defaults: { scale: 5 },
-	setup(env) {
-		const st = env.state as { prog?: ShaderProgram };
-		if (!st.prog) st.prog = createShaderProgram(env.gl, FRAG);
-	},
-	frame(env) {
-		const { gl, surface, palette, options, pointer, time } = env;
-		const prog = (env.state as { prog?: ShaderProgram }).prog;
-		if (!prog) return;
-		prog.use();
-		gl.uniform2f(prog.loc('uResolution'), surface.width, surface.height);
-		gl.uniform1f(prog.loc('uTime'), time);
-		gl.uniform2f(prog.loc('uPointer'), pointer.nx, 1 - pointer.ny);
-		gl.uniform1f(prog.loc('uPointerActive'), options.interactive && pointer.active ? 1 : 0);
-		gl.uniform1f(prog.loc('uScale'), options.scale ?? 5);
-		setPaletteUniforms(gl, prog, palette);
-		const bg = hexToRgb(palette.bg);
-		gl.clearColor(bg[0], bg[1], bg[2], 1);
-		gl.clear(gl.COLOR_BUFFER_BIT);
-		prog.draw();
-	}
+  defaults: { scale: 5 },
+  setup(env) {
+    const st = env.state as { prog?: ShaderProgram };
+    if (!st.prog) st.prog = createShaderProgram(env.gl, FRAG);
+  },
+  frame(env) {
+    const { gl, surface, palette, options, pointer, time } = env;
+    const prog = (env.state as { prog?: ShaderProgram }).prog;
+    if (!prog) return;
+    prog.use();
+    gl.uniform2f(prog.loc("uResolution"), surface.width, surface.height);
+    gl.uniform1f(prog.loc("uTime"), time);
+    gl.uniform2f(prog.loc("uPointer"), pointer.nx, 1 - pointer.ny);
+    gl.uniform1f(prog.loc("uPointerActive"), options.interactive && pointer.active ? 1 : 0);
+    gl.uniform1f(prog.loc("uScale"), options.scale ?? 5);
+    setPaletteUniforms(gl, prog, palette);
+    const bg = hexToRgb(palette.bg);
+    gl.clearColor(bg[0], bg[1], bg[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    prog.draw();
+  },
 });

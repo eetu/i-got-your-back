@@ -1,21 +1,21 @@
 {
-	"extends": "$app/tsconfig",
-	"include": ["src", "*"],
-	"compilerOptions": {
-		"allowJs": true,
-		"checkJs": true,
-		"esModuleInterop": true,
-		"forceConsistentCasingInFileNames": true,
-		"resolveJsonModule": true,
-		"skipLibCheck": true,
-		"sourceMap": true,
-		"strict": true,
-		"moduleResolution": "bundler",
-		// Mirrors resolve.alias in vite.config.ts.
-		"paths": {
-			"@anarkisti/igyb/core": ["../../packages/igyb/src/index.ts"],
-			"@anarkisti/igyb/registry": ["../../packages/igyb/src/registry.ts"],
-			"@anarkisti/igyb/svelte": ["../../packages/igyb/src/svelte/Background.svelte"]
-		}
-	}
+  "extends": "$app/tsconfig",
+  "include": ["src", "*"],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "sourceMap": true,
+    "strict": true,
+    "moduleResolution": "bundler",
+    // Mirrors resolve.alias in vite.config.ts.
+    "paths": {
+      "@anarkisti/igyb/core": ["../../packages/igyb/src/index.ts"],
+      "@anarkisti/igyb/registry": ["../../packages/igyb/src/registry.ts"],
+      "@anarkisti/igyb/svelte": ["../../packages/igyb/src/svelte/Background.svelte"]
+    }
+  }
 }

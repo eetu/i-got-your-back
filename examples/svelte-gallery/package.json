@@ -1,34 +1,30 @@
 {
-	"name": "@anarkisti/igyb-gallery",
-	"version": "0.0.0",
-	"private": true,
-	"type": "module",
-	"imports": {
-		"#lib/*": "./src/lib/*"
-	},
-	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
-		"prepare": "svelte-kit sync || echo ''",
-		"lint": "eslint .",
-		"lint:fix": "eslint . --fix",
-		"typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"test": "echo \"no e2e yet\""
-	},
-	"dependencies": {
-		"@anarkisti/igyb": "workspace:^"
-	},
-	"devDependencies": {
-		"@anarkisti/eslint-config": "^1",
-		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.4",
-		"@sveltejs/vite-plugin-svelte": "^7",
-		"@types/node": "^26",
-		"eslint": "^10",
-		"svelte": "^5.59",
-		"svelte-check": "^4.7",
-		"typescript": "^6",
-		"vite": "^8.4"
-	}
+  "name": "@anarkisti/igyb-gallery",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "typecheck": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "echo \"no e2e yet\""
+  },
+  "dependencies": {
+    "@anarkisti/igyb": "workspace:^"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4",
+    "@sveltejs/vite-plugin-svelte": "^7",
+    "@types/node": "^26",
+    "svelte": "^5.59",
+    "svelte-check": "^4.7",
+    "typescript": "^6",
+    "vite": "^8.4"
+  }
 }
