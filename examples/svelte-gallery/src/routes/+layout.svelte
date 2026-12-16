@@ -1,7 +1,7 @@
 <script lang="ts">
-	import '$lib/styles/halo.css';
+	import '#lib/styles/halo.css';
 
-	import { theme } from '$lib/theme.svelte';
+	import { theme } from '#lib/theme.svelte.ts';
 
 	let { children } = $props();
 

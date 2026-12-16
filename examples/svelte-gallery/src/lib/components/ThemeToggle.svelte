@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Header theme control: one button that cycles auto → light → dark, showing the
 	// current mode's icon (inline SVGs — the gallery keeps its dependency surface tiny).
-	import { cycleTheme, theme } from '$lib/theme.svelte';
+	import { cycleTheme, theme } from '#lib/theme.svelte.ts';
 </script>
 
 <button

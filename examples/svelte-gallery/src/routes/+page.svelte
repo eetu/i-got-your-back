@@ -7,12 +7,12 @@
 	import type { ThemeName } from '@anarkisti/igyb/core';
 	import Background from '@anarkisti/igyb/svelte';
 
-	import Segmented from '$lib/components/Segmented.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Slider from '$lib/components/Slider.svelte';
-	import ThemeToggle from '$lib/components/ThemeToggle.svelte';
-	import ToggleChip from '$lib/components/ToggleChip.svelte';
-	import { type PatternEntry, patterns, themeNames } from '$lib/registry';
+	import Segmented from '#lib/components/Segmented.svelte';
+	import Select from '#lib/components/Select.svelte';
+	import Slider from '#lib/components/Slider.svelte';
+	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
+	import ToggleChip from '#lib/components/ToggleChip.svelte';
+	import { type PatternEntry, patterns, themeNames } from '#lib/registry.ts';
 
 	// Pattern selection + its (kind-split) param state. Ranges and selects live in two
 	// typed records so Slider (number) and Select/Segmented (string) can `bind:value` into
@@ -261,8 +261,9 @@
 		<section>
 			<div class="usage-head">
 				<h2>usage</h2>
-				<button class="copy" onclick={() => void copySnippet()}>{copied ? 'copied' : 'copy'}</button
-				>
+				<button class="copy" onclick={() => void copySnippet()}>
+					{copied ? 'copied' : 'copy'}
+				</button>
 			</div>
 			<pre>{snippet}</pre>
 		</section>
