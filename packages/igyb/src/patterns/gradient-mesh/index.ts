@@ -1,16 +1,16 @@
 import {
-	createShaderProgram,
-	setPaletteUniforms,
-	type ShaderProgram,
-	SNOISE_2D
-} from '../../renderers/webgl';
-import { hexToRgb } from '../../runtime/color';
-import { defineWebGL } from '../../runtime/define';
-import type { BackgroundFactory } from '../../types';
+  createShaderProgram,
+  type ShaderProgram,
+  SNOISE_2D,
+  setPaletteUniforms,
+} from "../../renderers/webgl";
+import { hexToRgb } from "../../runtime/color";
+import { defineWebGL } from "../../runtime/define";
+import type { BackgroundFactory } from "../../types";
 
 export type GradientMeshOptions = {
-	/** Blob size / mesh zoom. Lower = larger, softer blends. Default `1.2`. */
-	scale?: number;
+  /** Blob size / mesh zoom. Lower = larger, softer blends. Default `1.2`. */
+  scale?: number;
 };
 
 const FRAG = `#version 300 es
@@ -68,26 +68,26 @@ void main() {
  * first blob when `interactive`.
  */
 export const gradientMesh: BackgroundFactory<GradientMeshOptions> =
-	defineWebGL<GradientMeshOptions>({
-		defaults: { scale: 1.2 },
-		setup(env) {
-			const st = env.state as { prog?: ShaderProgram };
-			if (!st.prog) st.prog = createShaderProgram(env.gl, FRAG);
-		},
-		frame(env) {
-			const { gl, surface, palette, options, pointer, time } = env;
-			const prog = (env.state as { prog?: ShaderProgram }).prog;
-			if (!prog) return;
-			prog.use();
-			gl.uniform2f(prog.loc('uResolution'), surface.width, surface.height);
-			gl.uniform1f(prog.loc('uTime'), time);
-			gl.uniform2f(prog.loc('uPointer'), pointer.nx, 1 - pointer.ny);
-			gl.uniform1f(prog.loc('uPointerActive'), options.interactive && pointer.active ? 1 : 0);
-			gl.uniform1f(prog.loc('uScale'), options.scale ?? 1.2);
-			setPaletteUniforms(gl, prog, palette);
-			const bg = hexToRgb(palette.bg);
-			gl.clearColor(bg[0], bg[1], bg[2], 1);
-			gl.clear(gl.COLOR_BUFFER_BIT);
-			prog.draw();
-		}
-	});
+  defineWebGL<GradientMeshOptions>({
+    defaults: { scale: 1.2 },
+    setup(env) {
+      const st = env.state as { prog?: ShaderProgram };
+      if (!st.prog) st.prog = createShaderProgram(env.gl, FRAG);
+    },
+    frame(env) {
+      const { gl, surface, palette, options, pointer, time } = env;
+      const prog = (env.state as { prog?: ShaderProgram }).prog;
+      if (!prog) return;
+      prog.use();
+      gl.uniform2f(prog.loc("uResolution"), surface.width, surface.height);
+      gl.uniform1f(prog.loc("uTime"), time);
+      gl.uniform2f(prog.loc("uPointer"), pointer.nx, 1 - pointer.ny);
+      gl.uniform1f(prog.loc("uPointerActive"), options.interactive && pointer.active ? 1 : 0);
+      gl.uniform1f(prog.loc("uScale"), options.scale ?? 1.2);
+      setPaletteUniforms(gl, prog, palette);
+      const bg = hexToRgb(palette.bg);
+      gl.clearColor(bg[0], bg[1], bg[2], 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      prog.draw();
+    },
+  });

@@ -10,7 +10,7 @@ shipped as a single npm package: **`@anarkisti/igyb`**.
 
 Part of eetu's homebrew family — a **library** (no backend, no Pi deploy): the demo ships to
 GitHub Pages, the package publishes to npm. Mirrors the [`glowbox`](https://github.com/eetu/glowbox)
-toolchain (yarn workspaces, Vite lib build, `@anarkisti/eslint-config`, size-limit, OIDC release).
+toolchain (yarn workspaces, Vite lib build, `@anarkisti/biome-config`, size-limit, OIDC release).
 
 - **Tree-shakeable** — import only the patterns you use. `sideEffects: false`; the build
   preserves the source module graph, and size-limit enforces per-pattern budgets.
@@ -28,9 +28,9 @@ yarn add @anarkisti/igyb
 ## Vanilla usage
 
 ```ts
-import { flowField } from '@anarkisti/igyb/core';
+import { flowField } from "@anarkisti/igyb/core";
 
-const bg = flowField(document.querySelector('#hero')!, { theme: 'neon', interactive: true });
+const bg = flowField(document.querySelector("#hero")!, { theme: "neon", interactive: true });
 bg.start();
 // bg.update({ theme: 'terminal' });  // live re-theme
 // bg.destroy();                       // full teardown
@@ -45,7 +45,7 @@ bg.start();
 </script>
 
 <div style="height: 100vh">
-	<Background pattern={plasma} options={{ theme: 'ink', interactive: true }} />
+  <Background pattern={plasma} options={{ theme: 'ink', interactive: true }} />
 </div>
 ```
 
@@ -67,7 +67,7 @@ bg.start();
 Deep imports keep bundles minimal even without tree-shaking:
 
 ```ts
-import { flowField } from '@anarkisti/igyb/patterns/flow-field';
+import { flowField } from "@anarkisti/igyb/patterns/flow-field";
 ```
 
 ## Options
@@ -90,10 +90,10 @@ subdued/monochrome presets — **`mono`** (grey), **`paper`** (light neutral), *
 halo-design warm orange). Or pass any palette to match your own design system:
 
 ```ts
-import { hex } from '@anarkisti/igyb/core';
+import { hex } from "@anarkisti/igyb/core";
 
 // a single accent → a plain monochrome rendering
-hex(el, { theme: { bg: '#0d0d0f', fg: '#fff', accents: ['#e8630a'] } });
+hex(el, { theme: { bg: "#0d0d0f", fg: "#fff", accents: ["#e8630a"] } });
 ```
 
 Patterns cycle through as many `accents` as the palette provides, so a one-colour palette

@@ -1,5 +1,5 @@
-import { hexToRgb } from '../runtime/color';
-import type { ResolvedPalette } from '../runtime/theme';
+import { hexToRgb } from "../runtime/color";
+import type { ResolvedPalette } from "../runtime/theme";
 
 /** Vertex shader that emits a single screen-covering triangle. */
 export const FULLSCREEN_VERT = `#version 300 es
@@ -36,68 +36,68 @@ float snoise(vec2 v) {
 }`;
 
 export type ShaderProgram = {
-	use(): void;
-	loc(name: string): WebGLUniformLocation | null;
-	draw(): void;
+  use(): void;
+  loc(name: string): WebGLUniformLocation | null;
+  draw(): void;
 };
 
 function compile(gl: WebGL2RenderingContext, type: number, src: string): WebGLShader {
-	const shader = gl.createShader(type);
-	if (!shader) throw new Error('[igyb] could not create shader');
-	gl.shaderSource(shader, src);
-	gl.compileShader(shader);
-	if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-		const log = gl.getShaderInfoLog(shader);
-		gl.deleteShader(shader);
-		throw new Error(`[igyb] shader compile failed: ${log ?? 'unknown'}`);
-	}
-	return shader;
+  const shader = gl.createShader(type);
+  if (!shader) throw new Error("[igyb] could not create shader");
+  gl.shaderSource(shader, src);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(shader);
+    gl.deleteShader(shader);
+    throw new Error(`[igyb] shader compile failed: ${log ?? "unknown"}`);
+  }
+  return shader;
 }
 
 /** Compile + link a fragment shader against the fullscreen vertex shader. */
 export function createShaderProgram(
-	gl: WebGL2RenderingContext,
-	frag: string,
-	vert: string = FULLSCREEN_VERT
+  gl: WebGL2RenderingContext,
+  frag: string,
+  vert: string = FULLSCREEN_VERT,
 ): ShaderProgram {
-	const program = gl.createProgram();
-	if (!program) throw new Error('[igyb] could not create program');
-	gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, vert));
-	gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, frag));
-	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-		throw new Error(`[igyb] program link failed: ${gl.getProgramInfoLog(program) ?? 'unknown'}`);
-	}
+  const program = gl.createProgram();
+  if (!program) throw new Error("[igyb] could not create program");
+  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, vert));
+  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, frag));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    throw new Error(`[igyb] program link failed: ${gl.getProgramInfoLog(program) ?? "unknown"}`);
+  }
 
-	const vao = gl.createVertexArray();
-	gl.bindVertexArray(vao);
-	const buf = gl.createBuffer();
-	gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-	const aPos = gl.getAttribLocation(program, 'aPos');
-	gl.enableVertexAttribArray(aPos);
-	gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-	gl.bindVertexArray(null);
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(program, "aPos");
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(null);
 
-	const cache = new Map<string, WebGLUniformLocation | null>();
+  const cache = new Map<string, WebGLUniformLocation | null>();
 
-	return {
-		use() {
-			gl.useProgram(program);
-			gl.bindVertexArray(vao);
-		},
-		loc(name) {
-			let l = cache.get(name);
-			if (l === undefined) {
-				l = gl.getUniformLocation(program, name);
-				cache.set(name, l);
-			}
-			return l;
-		},
-		draw() {
-			gl.drawArrays(gl.TRIANGLES, 0, 3);
-		}
-	};
+  return {
+    use() {
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+    },
+    loc(name) {
+      let l = cache.get(name);
+      if (l === undefined) {
+        l = gl.getUniformLocation(program, name);
+        cache.set(name, l);
+      }
+      return l;
+    },
+    draw() {
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    },
+  };
 }
 
 /**
@@ -105,20 +105,20 @@ export function createShaderProgram(
  * `uBg`, `uFg` (vec3), `uAccents[4]` (vec3), `uAccentCount` (int).
  */
 export function setPaletteUniforms(
-	gl: WebGL2RenderingContext,
-	prog: ShaderProgram,
-	palette: ResolvedPalette
+  gl: WebGL2RenderingContext,
+  prog: ShaderProgram,
+  palette: ResolvedPalette,
 ): void {
-	const bg = hexToRgb(palette.bg);
-	const fg = hexToRgb(palette.fg);
-	gl.uniform3f(prog.loc('uBg'), bg[0], bg[1], bg[2]);
-	gl.uniform3f(prog.loc('uFg'), fg[0], fg[1], fg[2]);
+  const bg = hexToRgb(palette.bg);
+  const fg = hexToRgb(palette.fg);
+  gl.uniform3f(prog.loc("uBg"), bg[0], bg[1], bg[2]);
+  gl.uniform3f(prog.loc("uFg"), fg[0], fg[1], fg[2]);
 
-	const flat = new Float32Array(12);
-	for (let i = 0; i < 4; i++) {
-		const c = hexToRgb(palette.accent(i));
-		flat.set(c, i * 3);
-	}
-	gl.uniform3fv(prog.loc('uAccents'), flat);
-	gl.uniform1i(prog.loc('uAccentCount'), Math.min(4, palette.accents.length));
+  const flat = new Float32Array(12);
+  for (let i = 0; i < 4; i++) {
+    const c = hexToRgb(palette.accent(i));
+    flat.set(c, i * 3);
+  }
+  gl.uniform3fv(prog.loc("uAccents"), flat);
+  gl.uniform1i(prog.loc("uAccentCount"), Math.min(4, palette.accents.length));
 }
