@@ -34,6 +34,8 @@ jobs:
             echo "@anarkisti/igyb is $v but the tag is ${{ github.ref_name }}"
             exit 1
           fi
+      - name: CHANGELOG.md has the version's notes
+        uses: eetu/actions/release-notes@22105e17aed5ade37e93ccb2c670477aa0076109 # v1.0.0
       - name: Validate, build & publish
         run: |
           yarn() { node .yarn/releases/yarn-*.cjs "$@"; }
@@ -57,3 +59,15 @@ jobs:
           fi
           yarn workspace @anarkisti/igyb pack --out /tmp/igyb.tgz
           npm publish /tmp/igyb.tgz --provenance --access public --tag "$TAG"
+
+  # The GitHub release, its notes CHANGELOG.md's section for the version and its compare link.
+  github-release:
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: eetu/actions/release-notes@22105e17aed5ade37e93ccb2c670477aa0076109 # v1.0.0
+        with:
+          create: true
