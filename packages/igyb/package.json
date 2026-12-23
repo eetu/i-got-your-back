@@ -92,7 +92,7 @@
     "@sveltejs/vite-plugin-svelte": "^7",
     "@vitest/browser": "^5.1",
     "@vitest/browser-playwright": "^5.1",
-    "playwright": "^1.65",
+    "playwright": "^1.66",
     "svelte": "^5.61",
     "svelte-check": "^4.7",
     "typescript": "^6",
