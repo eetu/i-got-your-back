@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@anarkisti/biome-config": "^1.1",
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@size-limit/preset-small-lib": "^14",
     "size-limit": "^14",
     "svelte": "^5.61",
