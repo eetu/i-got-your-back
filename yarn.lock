@@ -23,7 +23,7 @@ __metadata:
     "@sveltejs/kit": "npm:^3.5"
     "@sveltejs/vite-plugin-svelte": "npm:^7"
     "@types/node": "npm:^26"
-    svelte: "npm:^5.60"
+    svelte: "npm:^5.61"
     svelte-check: "npm:^4.7"
     typescript: "npm:^6"
     vite: "npm:^8.4"
@@ -38,7 +38,7 @@ __metadata:
     "@vitest/browser": "npm:^5.1"
     "@vitest/browser-playwright": "npm:^5.1"
     playwright: "npm:^1.65"
-    svelte: "npm:^5.60"
+    svelte: "npm:^5.61"
     svelte-check: "npm:^4.7"
     typescript: "npm:^6"
     vite: "npm:^8.4"
@@ -1043,7 +1043,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@size-limit/preset-small-lib": "npm:^14"
     size-limit: "npm:^14"
-    svelte: "npm:^5.60"
+    svelte: "npm:^5.61"
     typescript: "npm:^6.0.2"
   languageName: unknown
   linkType: soft
@@ -1655,9 +1655,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"svelte@npm:^5.60":
-  version: 5.60.2
-  resolution: "svelte@npm:5.60.2"
+"svelte@npm:^5.61":
+  version: 5.61.1
+  resolution: "svelte@npm:5.61.1"
   dependencies:
     "@jridgewell/remapping": "npm:^2.3.5"
     "@jridgewell/sourcemap-codec": "npm:^1.6.0"
@@ -1674,7 +1674,7 @@ __metadata:
     locate-character: "npm:^3.0.0"
     magic-string: "npm:^0.30.11"
     zimmerframe: "npm:^1.1.2"
-  checksum: 10/41d58adb96c13b6c33adb30ad933de74e18e4a23eef143659442924f50d24effabe837cda1696c2a1c89a98e762de1dcd64704f69d6a1808a20c65c25bb7bd8e
+  checksum: 10/1d3f997410a2921f84b6a23a2c3d2756f9256db1ba33fb3ec97d9374e30bd586af419c5ddc8d3fbe8cfd94db7aa238d9f298c01156d0523955451aafcd4deaa7
   languageName: node
   linkType: hard
 

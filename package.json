@@ -22,7 +22,7 @@
     "@biomejs/biome": "2.6.10",
     "@size-limit/preset-small-lib": "^14",
     "size-limit": "^14",
-    "svelte": "^5.60",
+    "svelte": "^5.61",
     "typescript": "^6.0.2"
   }
 }
