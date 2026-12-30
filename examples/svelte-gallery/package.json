@@ -22,7 +22,7 @@
     "@sveltejs/kit": "^3.5",
     "@sveltejs/vite-plugin-svelte": "^7",
     "@types/node": "^26",
-    "svelte": "^5.61",
+    "svelte": "^5.63",
     "svelte-check": "^4.8",
     "typescript": "^6",
     "vite": "^8.4"
