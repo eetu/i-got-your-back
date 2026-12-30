@@ -18,8 +18,8 @@
     "@anarkisti/igyb": "workspace:^"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.5",
+    "@sveltejs/adapter-static": "^4.0.2",
+    "@sveltejs/kit": "^3.7",
     "@sveltejs/vite-plugin-svelte": "^7",
     "@types/node": "^26",
     "svelte": "^5.61",
